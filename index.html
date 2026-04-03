@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>🍾 La Botella</title>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#060613;--bg2:#0d0d2b;
+  --card:rgba(255,255,255,0.04);--card-hover:rgba(255,255,255,0.07);
+  --border:rgba(255,255,255,0.1);--border-bright:rgba(255,255,255,0.2);
+  --pink:#ff006e;--purple:#7b2fff;--cyan:#00f5d4;
+  --gold:#ffd60a;--white:#f0f0ff;--gray:#888aaa;--danger:#ff4444;
+  --green:#00e676;
+  --grad-main:linear-gradient(135deg,#ff006e,#7b2fff);
+  --grad-cyan:linear-gradient(135deg,#00f5d4,#4cc9f0);
+  --grad-gold:linear-gradient(135deg,#ffd60a,#ff6b35);
+  --grad-green:linear-gradient(135deg,#00e676,#00bfa5);
+  --glow-pink:0 0 30px rgba(255,0,110,0.35);
+  --glow-gold:0 0 20px rgba(255,214,10,0.3);
+  --glow-green:0 0 30px rgba(0,230,118,0.4);
+  --radius:16px;--trans:0.25s cubic-bezier(0.4,0,0.2,1);
+}
+html,body,#root{height:100%;width:100%;overflow-x:hidden}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--white);-webkit-font-smoothing:antialiased;min-height:100vh}
+.screen{min-height:100vh;width:100%;display:flex;flex-direction:column;align-items:center;padding:0 16px 40px;position:relative;overflow-x:hidden;animation:screenIn .35s cubic-bezier(0.4,0,0.2,1)}
+@keyframes screenIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.screen::before{content:'';position:fixed;inset:0;background:
+  radial-gradient(ellipse 80% 60% at 10% 0%,rgba(0,230,118,0.08) 0%,transparent 60%),
+  radial-gradient(ellipse 60% 50% at 90% 100%,rgba(0,245,212,0.08) 0%,transparent 60%),
+  repeating-linear-gradient(0deg,transparent,transparent 49px,rgba(255,255,255,0.015) 49px,rgba(255,255,255,0.015) 50px),
+  repeating-linear-gradient(90deg,transparent,transparent 49px,rgba(255,255,255,0.015) 49px,rgba(255,255,255,0.015) 50px);
+  pointer-events:none;z-index:0}
+.screen>*{position:relative;z-index:1}
+h1,.h1{font-family:'Bungee',sans-serif;font-size:clamp(2rem,8vw,3rem);letter-spacing:.02em;line-height:1.1}
+h2,.h2{font-family:'Bungee',sans-serif;font-size:clamp(1.3rem,5vw,1.8rem);letter-spacing:.02em}
+h3{font-size:1.1rem;font-weight:800}
+.subtitle{color:var(--gray);font-size:.95rem;font-weight:600}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;transition:background var(--trans)}
+.card:hover{background:var(--card-hover)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;border:none;border-radius:100px;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:800;cursor:pointer;transition:all var(--trans);white-space:nowrap;user-select:none}
+.btn:active{transform:scale(.96)}
+.btn-primary{background:var(--grad-main);color:#fff;box-shadow:var(--glow-pink)}
+.btn-primary:hover{filter:brightness(1.15)}
+.btn-green{background:var(--grad-green);color:#060613;box-shadow:var(--glow-green);font-weight:900}
+.btn-green:hover{filter:brightness(1.1)}
+.btn-cyan{background:var(--grad-cyan);color:#060613;font-weight:900}
+.btn-secondary{background:transparent;color:var(--white);border:2px solid var(--border-bright)}
+.btn-secondary:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn-gold{background:var(--grad-gold);color:#060613;font-weight:900}
+.btn-ghost{background:transparent;color:var(--gray);padding:10px 20px;font-size:.9rem}
+.btn-ghost:hover{color:var(--white)}
+.btn-danger{background:rgba(255,68,68,.15);color:var(--danger);border:1px solid rgba(255,68,68,.3)}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none!important;filter:none!important}
+.btn-sm{padding:8px 18px;font-size:.85rem}
+.btn-lg{padding:18px 40px;font-size:1.15rem}
+.btn-full{width:100%}
+.input{background:rgba(255,255,255,.05);border:1.5px solid var(--border);border-radius:100px;padding:12px 20px;color:var(--white);font-family:'Nunito',sans-serif;font-size:1rem;font-weight:600;width:100%;transition:border-color var(--trans),box-shadow var(--trans);outline:none}
+.input:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(123,47,255,.2)}
+.input::placeholder{color:var(--gray)}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:100px;font-size:.8rem;font-weight:800;background:rgba(255,255,255,.08);border:1px solid var(--border)}
+.badge-green{background:rgba(0,230,118,.12);border-color:rgba(0,230,118,.3);color:var(--green)}
+.badge-gold{background:rgba(255,214,10,.12);border-color:rgba(255,214,10,.3);color:var(--gold)}
+.badge-pink{background:rgba(255,0,110,.15);border-color:rgba(255,0,110,.4);color:#ff6ea6}
+.badge-cyan{background:rgba(0,245,212,.12);border-color:rgba(0,245,212,.3);color:var(--cyan)}
+.page-header{width:100%;max-width:500px;text-align:center;padding:40px 0 24px}
+.page-header .logo-emoji{font-size:3rem;display:block;margin-bottom:8px;filter:drop-shadow(0 0 12px rgba(0,230,118,0.6));animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.grad-text{background:var(--grad-main);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.grad-text-green{background:var(--grad-green);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.grad-text-gold{background:var(--grad-gold);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.emoji-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.emoji-grid button{aspect-ratio:1;border:2px solid transparent;background:rgba(255,255,255,.05);border-radius:10px;font-size:1.3rem;cursor:pointer;transition:all .15s ease;display:flex;align-items:center;justify-content:center}
+.emoji-grid button:hover{background:rgba(255,255,255,.12);transform:scale(1.1)}
+.emoji-grid button.selected{border-color:var(--green);background:rgba(0,230,118,.2)}
+.modal-overlay{position:fixed;inset:0;background:rgba(6,6,19,.88);backdrop-filter:blur(8px);display:flex;align-items:flex-end;justify-content:center;z-index:1000;padding:16px;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal-content{background:var(--bg2);border:1px solid var(--border-bright);border-radius:24px 24px 0 0;padding:28px 24px 32px;width:100%;max-width:480px;animation:slideUp .3s cubic-bezier(.34,1.56,.64,1)}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.confetti-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--border-bright);border-radius:2px}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}.pulse{animation:pulse 1s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}30%{transform:translateY(-14px)}60%{transform:translateY(-6px)}}
+@keyframes spinIn{from{opacity:0;transform:scale(.5) rotate(-15deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@media(max-width:480px){.emoji-grid{grid-template-columns:repeat(6,1fr)}}
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff006e">
+
+<script>
+  // Este código activa el modo offline
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .then(reg => console.log('Listo para usar offline'))
+        .catch(err => console.log('Error de registro', err));
+    });
+  }
+</script>
+</head>
+<body>
+<div id="root"></div>
+<script src="sugerencias_botella.js"></script>
+<script src="logica_sugerencias.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<script type="text/babel">
+const { useState, useEffect, useRef, useCallback } = React;
+
+// ══════════════════════════════════════════════════════════
+// ── SUGERENCIAS — usa logica_sugerencias.js + sugerencias_botella.js
+// ══════════════════════════════════════════════════════════
+// iniciarPool() y elegirSugerencia(tipo) vienen de logica_sugerencias.js
+// Los llamamos aquí respetando el campo usos:1 | Infinity de cada sugerencia
+
+function getProbabilidades(ronda, sinFiltros) {
+  if (sinFiltros) return ['picante','picante','picante','picante','picante'];
+  if (ronda <= 5)  return ['sencillo','sencillo','loco','loco','picante'];
+  if (ronda <= 10) return ['sencillo','loco','loco','picante','picante'];
+  return                  ['sencillo','loco','picante','picante','picante'];
+}
+
+function pickSugerencia(ronda, sinFiltros=false) {
+  const probs = getProbabilidades(ronda, sinFiltros);
+  const tipo  = probs[Math.floor(Math.random() * probs.length)];
+  // elegirSugerencia viene de logica_sugerencias.js (respeta usos)
+  return window.elegirSugerencia(tipo);
+}
+
+// Cuántas sugerencias salen según temperatura
+function getSuggestionsCount(temp) {
+  if (temp < 100) return 1;
+  const above = temp - 100;
+  const base = Math.floor(above / 100) + 1;
+  const remainder = above % 100;
+  if (remainder >= 50) return Math.random() < 0.5 ? base + 1 : base;
+  return base;
+}
+
+// Incremento de temperatura según tipo de sugerencia
+function getTempIncrement(tipo) {
+  if (tipo === 'sencillo') return 4;
+  if (tipo === 'loco') return 6;
+  return 8; // picante
+}
+
+const VERDADES_FINALES=[
+  '¿Cuál es el secreto más grande que nunca le has contado a nadie aquí?',
+  '¿Alguna vez te gustó alguien de este grupo y nunca lo dijiste?',
+  '¿Cuál es la cosa más atrevida que has hecho y que nadie aquí sabe?',
+  '¿Qué es lo que más te gusta físicamente de alguien del grupo? Sin filtros.',
+  '¿Alguna vez mentiste durante este juego? ¿En cuál momento?',
+  '¿Con quién del grupo te quedarías solo/a si tuvieras que elegir ahora?',
+  '¿Qué te gustaría haberle dicho a alguien del grupo y no te atreviste?',
+  '¿Quién del grupo crees que más te desea en secreto?',
+  '¿Qué es lo más loco que harías con alguien del grupo si nadie los viera?',
+  '¿Cuál es la ronda de esta noche que más disfrutaste y por qué?',
+];
+
+// ══════════════════════════════════════════════════════════
+// ── SONIDOS ────────────────────────────────────────────────
+// ══════════════════════════════════════════════════════════
+const _ac={ref:null};
+function getAC(){
+  if(!_ac.ref)try{_ac.ref=new(window.AudioContext||window.webkitAudioContext)();}catch(_){}
+  return _ac.ref;
+}
+function sound(type){
+  try{
+    const ac=getAC();if(!ac)return;
+    const t=ac.currentTime;
+    const play=(freq,dur,vol=0.15,wave='sine',delay=0)=>{
+      const o=ac.createOscillator(),g=ac.createGain();
+      o.connect(g);g.connect(ac.destination);
+      o.type=wave;o.frequency.value=freq;
+      g.gain.setValueAtTime(vol,t+delay);
+      g.gain.exponentialRampToValueAtTime(0.001,t+delay+dur);
+      o.start(t+delay);o.stop(t+delay+dur+0.05);
+    };
+    if     (type==='tick')     {play(280+Math.random()*100,.07,.1,'triangle');}
+    else if(type==='spin_end') {[440,554,659,880].forEach((f,i)=>play(f,.22,.18,'sine',i*.08));}
+    else if(type==='reveal')   {play(600,.08,.15);play(900,.15,.12,'sine',.08);}
+    else if(type==='success')  {[523,659,784,1047,1318].forEach((f,i)=>play(f,.2,.18,'triangle',i*.09));}
+    else if(type==='fail')     {[400,350,300,250].forEach((f,i)=>play(f,.2,.1,'sawtooth',i*.12));}
+    else if(type==='click')    {play(500,.07,.08);}
+    else if(type==='magic')    {play(300,.4,.2);play(1200,.2,.1,'sine',.25);}
+    else if(type==='choose')   {play(440,.1,.15,'square');play(660,.15,.12,'sine',.1);}
+    else if(type==='win')      {
+      const m=[523,659,784,523,659,784,1047,1318];
+      const ts=[0,.1,.2,.4,.5,.6,.7,.85];
+      m.forEach((f,i)=>play(f,.25,.2,i>5?'triangle':'sine',ts[i]));
+    }
+    else if(type==='countdown'){play(660,.12,.2,'square');}
+    else if(type==='countdown_go'){[880,1100].forEach((f,i)=>play(f,.15,.25,'square',i*.1));}
+    else if(type==='timer_warn'){play(880,.08,.15,'square');}
+    else if(type==='timer_end') {[660,440,330].forEach((f,i)=>play(f,.18,.2,'sawtooth',i*.15));}
+    else if(type==='espejo')    {play(500,.05,.1);play(700,.05,.1,'sine',.06);play(900,.2,.15,'sine',.12);}
+    else if(type==='apuesta')   {[440,660,880].forEach((f,i)=>play(f,.12,.18,'triangle',i*.08));}
+    else if(type==='temp_up')   {play(600,.08,.1);play(800,.15,.12,'sine',.1);}
+  }catch(_){}
+}
+
+// ══════════════════════════════════════════════════════════
+// ── HELPERS ────────────────────────────────────────────────
+// ══════════════════════════════════════════════════════════
+function shuffle(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+function createPlayer(name,emoji){return{id:Date.now()+Math.random(),name,emoji,points:0};}
+
+const PROFILE_EMOJIS=['😀','😎','🤓','🥳','🤪','😈','🦊','🐼','🦁','🐸','🦄','🐉','🌙','⭐','🎭','🎯','🎲','🎸','🦋','🌺','🍕','🎃','👻','🤖','👾','🎮','💀','🧸','🔥','💎','🏆','🌈','💫','🦅','🐺','🐯','🦸','🧙','🧜','🎪'];
+const DEFAULT_EMOJIS=['🦊','🐼','🦁','🎭','😎','🤖','🦄','👾','🐸','🥳'];
+const TIPO_INFO={
+  sencillo:{label:'Sencillo',emoji:'😄',color:'#00f5d4',glow:'rgba(0,245,212,0.4)'},
+  loco:    {label:'Loco',    emoji:'😈',color:'#ffd60a',glow:'rgba(255,214,10,0.4)'},
+  picante: {label:'Picante', emoji:'🔥',color:'#ff006e',glow:'rgba(255,0,110,0.5)'},
+};
+const MEDALS=['🥇','🥈','🥉'];
+const PODIUM_COLORS=[
+  {bg:'rgba(255,214,10,0.12)', border:'rgba(255,214,10,0.4)', glow:'#ffd60a', h:120},
+  {bg:'rgba(192,192,192,0.08)',border:'rgba(192,192,192,0.3)',glow:'#c0c0c0', h:90},
+  {bg:'rgba(205,127,50,0.08)', border:'rgba(205,127,50,0.25)',glow:'#cd7f32', h:70},
+];
+
+// ══════════════════════════════════════════════════════════
+// ── CONFETTI ───────────────────────────────────────────────
+// ══════════════════════════════════════════════════════════
+function Confetti({active}){
+  const ref=useRef(null),anim=useRef(null);
+  const COLORS=['#ff006e','#7b2fff','#00f5d4','#ffd60a','#ff4d6d','#4cc9f0','#00e676','#f72585'];
+  useEffect(()=>{
+    if(!active)return;
+    const c=ref.current;if(!c)return;
+    const ctx=c.getContext('2d');
+    c.width=window.innerWidth;c.height=window.innerHeight;
+    const ps=Array.from({length:200},()=>({
+      x:Math.random()*c.width,y:Math.random()*-c.height*.5,
+      w:Math.random()*12+5,h:Math.random()*7+3,
+      color:COLORS[Math.floor(Math.random()*COLORS.length)],
+      vx:(Math.random()-.5)*6,vy:Math.random()*6+2,
+      rot:Math.random()*360,rs:(Math.random()-.5)*9,op:1,
+    }));
+    const draw=()=>{
+      ctx.clearRect(0,0,c.width,c.height);
+      let alive=false;
+      ps.forEach(p=>{
+        p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.vx*=.99;p.rot+=p.rs;
+        if(p.y>c.height*.7)p.op-=.025;
+        if(p.y<c.height&&p.op>0)alive=true;
+        ctx.save();ctx.globalAlpha=Math.max(0,p.op);
+        ctx.translate(p.x,p.y);ctx.rotate(p.rot*Math.PI/180);
+        ctx.fillStyle=p.color;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();
+      });
+      if(alive)anim.current=requestAnimationFrame(draw);
+    };
+    anim.current=requestAnimationFrame(draw);
+    return()=>{if(anim.current)cancelAnimationFrame(anim.current);};
+  },[active]);
+  if(!active)return null;
+  return <canvas ref={ref} className="confetti-canvas"/>;
+}
+
+// ══════════════════════════════════════════════════════════
+// ── PANTALLA JUGADORES ─────────────────────────────────────
+// ══════════════════════════════════════════════════════════
+function PlayersScreen({onReady}){
+  const [players,setPlayers]=useState([]);
+  const [name,setName]=useState('');
+  const [emoji,setEmoji]=useState('😀');
+  const [showPicker,setShowPicker]=useState(false);
+  const nameRef=useRef(null);
+
+  const add=()=>{
+    const t=name.trim();
+    if(!t||players.length>=10)return;
+    setPlayers(p=>[...p,createPlayer(t,emoji)]);
+    setName('');setEmoji(DEFAULT_EMOJIS[(players.length+1)%DEFAULT_EMOJIS.length]);
+    nameRef.current?.focus();sound('click');
+  };
+
+  return(
+    <div className="screen">
+      <div className="page-header">
+        <span className="logo-emoji">🍾</span>
+        <h1 className="h1 grad-text-green">LA BOTELLA</h1>
+        <p className="subtitle" style={{marginTop:8}}>Agrega de 3 a 10 jugadores para empezar</p>
+      </div>
+      <div style={{width:'100%',maxWidth:480}}>
+        <div className="card" style={{marginBottom:16}}>
+          <h3 style={{marginBottom:16,color:'var(--green)'}}>➕ Nuevo jugador</h3>
+          <div style={{display:'flex',gap:10,alignItems:'center',marginBottom:12}}>
+            <button onClick={()=>setShowPicker(!showPicker)} style={{background:'rgba(255,255,255,.07)',border:'2px solid var(--border)',borderRadius:12,width:52,height:52,fontSize:'1.6rem',cursor:'pointer',flexShrink:0,display:'flex',alignItems:'center',justifyContent:'center'}}>
+              {emoji}
+            </button>
+            <input ref={nameRef} className="input" placeholder="Nombre del jugador..." value={name}
+              onChange={e=>setName(e.target.value)} onKeyDown={e=>e.key==='Enter'&&add()} maxLength={20}/>
+            <button className="btn btn-green" onClick={add} disabled={!name.trim()||players.length>=10}
+              style={{flexShrink:0,padding:'12px 20px'}}>✓</button>
+          </div>
+          {showPicker&&(
+            <div style={{marginTop:8}}>
+              <p style={{fontSize:'.8rem',color:'var(--gray)',marginBottom:8}}>Elige tu emoji:</p>
+              <div className="emoji-grid">
+                {PROFILE_EMOJIS.map(e=>(
+                  <button key={e} className={emoji===e?'selected':''}
+                    onClick={()=>{setEmoji(e);setShowPicker(false);}}>{e}</button>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+        {players.length>0&&(
+          <div style={{display:'flex',flexDirection:'column',gap:8,marginBottom:24}}>
+            {players.map((p,i)=>(
+              <div key={p.id} className="card" style={{display:'flex',alignItems:'center',gap:12,padding:'12px 16px'}}>
+                <span style={{fontSize:'1.4rem'}}>{p.emoji}</span>
+                <span style={{flex:1,fontWeight:800}}>{p.name}</span>
+                <span style={{fontSize:'.8rem',color:'var(--gray)'}}>#{i+1}</span>
+                <button className="btn btn-danger btn-sm"
+                  onClick={()=>{setPlayers(prev=>prev.filter(x=>x.id!==p.id));sound('click');}}
+                  style={{padding:'6px 12px'}}>✕</button>
+              </div>
+            ))}
+          </div>
+        )}
+        {players.length>0&&players.length<3&&(
+          <p className="subtitle" style={{textAlign:'center',marginBottom:16}}>
+            Necesitas {3-players.length} jugador{3-players.length!==1?'es':''} más
+          </p>
+        )}
+        {players.length>=3&&(
+          <p style={{textAlign:'center',fontSize:'.9rem',color:'var(--green)',fontWeight:700,marginBottom:16}}>
+            🎉 ¡{players.length} jugadores listos!
+          </p>
+        )}
+        <button className="btn btn-green btn-full btn-lg" disabled={players.length<3}
+          onClick={()=>{sound('magic');onReady(players);}}>
+          ¡Girar la botella! 🍾
+        </button>
+      </div>
+    </div>
+  );
+}
+
+// ══════════════════════════════════════════════════════════
+// ── CANVAS BOTELLA ─────────────────────────────────────────
+// ══════════════════════════════════════════════════════════
+function BottleCanvas({angle,isSpinning,size=240}){
+  const ref=useRef(null);
+  useEffect(()=>{
+    const c=ref.current;if(!c)return;
+    const dpr=window.devicePixelRatio||1;
+    c.width=size*dpr;c.height=size*dpr;
+    c.style.width=size+'px';c.style.height=size+'px';
+    const ctx=c.getContext('2d');
+    const cx=size/2*dpr,cy=size/2*dpr,s=dpr;
+    ctx.clearRect(0,0,c.width,c.height);
+    ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);
+    ctx.shadowBlur=isSpinning?28*s:16*s;ctx.shadowColor='#00e676';
+
+    const bw=28*s,bh=55*s,br=10*s,bx=-bw/2,by=5*s;
+    const bg=ctx.createLinearGradient(-bw/2,0,bw/2,0);
+    bg.addColorStop(0,'rgba(0,80,40,.95)');bg.addColorStop(.35,'rgba(0,160,80,.9)');
+    bg.addColorStop(.65,'rgba(0,200,100,.85)');bg.addColorStop(1,'rgba(0,100,50,.95)');
+    ctx.beginPath();
+    ctx.moveTo(bx+br,by);ctx.lineTo(bx+bw-br,by);ctx.arcTo(bx+bw,by,bx+bw,by+br,br);
+    ctx.lineTo(bx+bw,by+bh-br);ctx.arcTo(bx+bw,by+bh,bx+bw-br,by+bh,br);
+    ctx.lineTo(bx+br,by+bh);ctx.arcTo(bx,by+bh,bx,by+bh-br,br);
+    ctx.lineTo(bx,by+br);ctx.arcTo(bx,by,bx+br,by,br);ctx.closePath();
+    ctx.fillStyle=bg;ctx.fill();
+
+    const sg=ctx.createLinearGradient(-bw/2,0,bw/2,0);
+    sg.addColorStop(0,'rgba(0,80,40,.95)');sg.addColorStop(.5,'rgba(0,180,90,.9)');sg.addColorStop(1,'rgba(0,100,50,.95)');
+    ctx.beginPath();ctx.moveTo(-bw/2,by);ctx.bezierCurveTo(-bw/2,-5*s,-9*s,-18*s,-9*s,-22*s);
+    ctx.lineTo(9*s,-22*s);ctx.bezierCurveTo(9*s,-18*s,bw/2,-5*s,bw/2,by);
+    ctx.closePath();ctx.fillStyle=sg;ctx.fill();
+
+    const nw=18*s,nh=45*s,nx=-9*s,ny=-22*s-nh;
+    const ng=ctx.createLinearGradient(nx,0,nx+nw,0);
+    ng.addColorStop(0,'rgba(0,70,35,.95)');ng.addColorStop(.4,'rgba(0,160,80,.9)');ng.addColorStop(1,'rgba(0,80,40,.95)');
+    ctx.beginPath();ctx.roundRect(nx,ny,nw,nh,4*s);ctx.fillStyle=ng;ctx.fill();
+
+    const cg=ctx.createLinearGradient(-11*s,0,11*s,0);
+    cg.addColorStop(0,'#5d2800');cg.addColorStop(.5,'#8b4513');cg.addColorStop(1,'#5d2800');
+    ctx.beginPath();ctx.roundRect(-11*s,ny-14*s,22*s,16*s,3*s);ctx.fillStyle=cg;ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,.2)';ctx.lineWidth=1*s;
+    ctx.beginPath();ctx.moveTo(-11*s,ny-6*s);ctx.lineTo(11*s,ny-6*s);ctx.stroke();
+
+    ctx.shadowBlur=0;
+    ctx.beginPath();ctx.moveTo(-6*s,by+6*s);ctx.lineTo(-6*s,by+bh-10*s);
+    ctx.strokeStyle='rgba(255,255,255,.25)';ctx.lineWidth=4*s;ctx.lineCap='round';ctx.stroke();
+    ctx.beginPath();ctx.moveTo(-3*s,ny+6*s);ctx.lineTo(-3*s,ny+nh-10*s);
+    ctx.strokeStyle='rgba(255,255,255,.2)';ctx.lineWidth=2.5*s;ctx.stroke();
+
+    ctx.shadowBlur=14*s;ctx.shadowColor='#ffd60a';ctx.fillStyle='#ffd60a';
+    const ay=ny-20*s;
+    ctx.beginPath();ctx.moveTo(0,ay-10*s);ctx.lineTo(7*s,ay+2*s);ctx.lineTo(-7*s,ay+2*s);ctx.closePath();ctx.fill();
+
+    ctx.shadowColor='#ff006e';ctx.fillStyle='#ff006e';
+    const fy=by+bh+14*s;
+    ctx.beginPath();ctx.moveTo(0,fy+10*s);ctx.lineTo(7*s,fy);ctx.lineTo(-7*s,fy);ctx.closePath();ctx.fill();
+
+    ctx.restore();
+  },[angle,isSpinning,size]);
+
+  return(
+    <canvas ref={ref} style={{display:'block',
+      filter:isSpinning?'drop-shadow(0 0 22px #00e676)':'drop-shadow(0 0 14px #00e676)',
+      transition:'filter .3s'}}/>
+  );
+}
+
+// ══════════════════════════════════════════════════════════
+// ── PANTALLA PODIO FINAL ───────────────────────────────────
+// ══════════════════════════════════════════════════════════
+function PodiumScreen({players,stats,gameTemp,onRestart,onNewGame}){
+  const sorted=[...players].sort((a,b)=>b.points-a.points);
+  const top3=sorted.slice(0,Math.min(3,sorted.length));
+  const [fase,setFase]=useState('podio');
+  const [confetti,setConfetti]=useState(false);
+  const [chosenType,setChosenType]=useState(null);
+  const [question,setQuestion]=useState('');
+  const [sugg,setSugg]=useState(null);
+  const [pair,setPair]=useState({c:0,r:1});
+  const [showStats,setShowStats]=useState(false);
+
+  useEffect(()=>{
+    if(fase==='podio'||fase==='winner'){
+      setTimeout(()=>setConfetti(true),400);
+      setTimeout(()=>setConfetti(false),5000);
+      sound(fase==='winner'?'win':'magic');
+    }
+  },[fase]);
+
+  const startChallenge=(c,r)=>{
+    setPair({c,r});setChosenType(null);setQuestion('');setSugg(null);
+    setFase('choose');sound('magic');
+  };
+  const handleChoose=(type)=>{
+    setChosenType(type);sound('choose');
+    if(type==='verdad') setQuestion(VERDADES_FINALES[Math.floor(Math.random()*VERDADES_FINALES.length)]);
+    else setSugg(elegirSugerencia(99));
+    setFase('showing');
+  };
+  const handleResult=()=>{
+    sound('success');
+    if(pair.c===0&&pair.r===1&&top3.length>=3){
+      setTimeout(()=>startChallenge(1,2),600);
+    } else {
+      setTimeout(()=>setFase('winner'),600);
+    }
+  };
+
+  const challenger=top3[pair.c];
+  const receiver  =top3[pair.r];
+  const podiumOrder=[top3[1],top3[0],top3[2]].filter(Boolean);
+
+  if(fase==='podio') return(
+    <div className="screen" style={{paddingTop:28}}>
+      <Confetti active={confetti}/>
+      <div style={{textAlign:'center',marginBottom:22}}>
+        <div style={{fontSize:'3.5rem',filter:'drop-shadow(0 0 20px rgba(0,230,118,.7))',animation:'bounce 1s ease',display:'inline-block'}}>🍾</div>
+        <h1 className="h1 grad-text-green" style={{marginTop:8}}>¡FIN DEL JUEGO!</h1>
+        <p className="subtitle" style={{marginTop:6}}>Resultados finales</p>
+      </div>
+
+      <div style={{width:'100%',maxWidth:420,display:'flex',alignItems:'flex-end',justifyContent:'center',gap:8,marginBottom:24}}>
+        {podiumOrder.map((p,vi)=>{
+          const rank=top3[1]?(vi===0?1:vi===1?0:2):0;
+          const conf=PODIUM_COLORS[rank];
+          return(
+            <div key={p.id} style={{flex:1,maxWidth:130,display:'flex',flexDirection:'column',alignItems:'center',animation:`spinIn .6s cubic-bezier(.34,1.56,.64,1) ${.2+vi*.15}s both`}}>
+              <div style={{textAlign:'center',marginBottom:8}}>
+                <div style={{fontSize:'2rem',marginBottom:4}}>{p.emoji}</div>
+                <div style={{fontWeight:800,fontSize:'.85rem'}}>{p.name.length>9?p.name.slice(0,9)+'…':p.name}</div>
+                <div style={{fontFamily:'Bungee',fontSize:'1.1rem',color:conf.glow}}>{p.points} pts</div>
+              </div>
+              <div style={{width:'100%',height:conf.h,background:conf.bg,border:`2px solid ${conf.border}`,borderRadius:'12px 12px 0 0',display:'flex',alignItems:'flex-start',justifyContent:'center',paddingTop:10,boxShadow:`0 0 30px ${conf.glow}30`}}>
+                <span style={{fontSize:'1.8rem'}}>{MEDALS[rank]}</span>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div style={{width:'100%',maxWidth:420,marginBottom:20}}>
+        <h3 style={{marginBottom:10,color:'var(--gray)',fontSize:'.85rem',textTransform:'uppercase',letterSpacing:'.1em'}}>Tabla completa</h3>
+        {sorted.map((p,i)=>(
+          <div key={p.id} className="card" style={{display:'flex',alignItems:'center',gap:12,marginBottom:8,padding:'12px 16px',borderColor:i===0?'rgba(0,230,118,.3)':'rgba(255,255,255,.06)',background:i===0?'rgba(0,230,118,.07)':'rgba(255,255,255,.03)'}}>
+            <span style={{fontSize:'1.1rem',minWidth:28}}>{i<3?MEDALS[i]:`${i+1}.`}</span>
+            <span style={{fontSize:'1.3rem'}}>{p.emoji}</span>
+            <span style={{flex:1,fontWeight:800}}>{p.name}</span>
+            <span style={{fontFamily:'Bungee',fontSize:'1.2rem',color:i===0?'var(--green)':'var(--white)'}}>{p.points} pts</span>
+          </div>
+        ))}
+      </div>
+
+      {top3.length>=2&&(
+        <div style={{width:'100%',maxWidth:420,marginBottom:12}}>
+          <div className="card" style={{background:'rgba(255,0,110,.06)',borderColor:'rgba(255,0,110,.3)',padding:'16px 20px',textAlign:'center',marginBottom:14}}>
+            <div style={{fontSize:'1.8rem',marginBottom:6}}>⚔️</div>
+            <h3 style={{color:'var(--pink)',marginBottom:6}}>¡Reto Final!</h3>
+            <p style={{color:'var(--gray)',fontSize:'.88rem',lineHeight:1.5}}>
+              <strong style={{color:'var(--gold)'}}>{top3[0]?.name}</strong> le pone un reto o verdad al <strong style={{color:'#c0c0c0'}}>{top3[1]?.name}</strong>
+              {top3[2]&&<>, luego el <strong style={{color:'#c0c0c0'}}>{top3[1]?.name}</strong> le pone uno al <strong style={{color:'#cd7f32'}}>{top3[2]?.name}</strong></>}.
+            </p>
+          </div>
+          <button className="btn btn-primary btn-full btn-lg" onClick={()=>startChallenge(0,1)}>
+            ⚔️ ¡Empezar reto final!
+          </button>
+        </div>
+      )}
+
+      {/* ── ESTADÍSTICAS COLAPSABLES ─── */}
+      {stats&&(
+        <div style={{width:'100%',maxWidth:420,marginBottom:12}}>
+          <button onClick={()=>setShowStats(s=>!s)}
+            style={{width:'100%',background:'rgba(0,245,212,.06)',border:'1.5px solid rgba(0,245,212,.25)',borderRadius:14,color:'var(--cyan)',fontSize:'.88rem',fontWeight:800,padding:'12px 20px',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'space-between'}}>
+            <span>📊 Ver estadísticas de la noche</span>
+            <span>{showStats?'▲':'▼'}</span>
+          </button>
+          {showStats&&(
+            <div className="card" style={{borderRadius:'0 0 14px 14px',borderTop:'none',padding:'16px',animation:'screenIn .3s ease'}}>
+              <div style={{display:'flex',flexDirection:'column',gap:10}}>
+                {/* Max temp */}
+                <div style={{display:'flex',alignItems:'center',gap:10,padding:'10px 14px',background:'rgba(255,0,110,.06)',borderRadius:10,border:'1px solid rgba(255,0,110,.2)'}}>
+                  <span style={{fontSize:'1.4rem'}}>🌡️</span>
+                  <div><div style={{fontWeight:800,fontSize:'.88rem'}}>Temperatura máxima alcanzada</div><div style={{fontFamily:'Bungee',fontSize:'1.1rem',color:'var(--pink)'}}>{stats.maxTemp}%</div></div>
+                </div>
+                {/* Grupales */}
+                <div style={{display:'flex',alignItems:'center',gap:10,padding:'10px 14px',background:'rgba(255,214,10,.06)',borderRadius:10,border:'1px solid rgba(255,214,10,.2)'}}>
+                  <span style={{fontSize:'1.4rem'}}>🎭</span>
+                  <div><div style={{fontWeight:800,fontSize:'.88rem'}}>Retos grupales</div><div style={{fontFamily:'Bungee',fontSize:'1.1rem',color:'var(--gold)'}}>{stats.grupales}</div></div>
+                </div>
+                {/* Por jugador */}
+                {players.map(p=>{
+                  const pStats=stats.porJugador?.[p.id]||{recibidos:0,dados:0};
+                  return(
+                    <div key={p.id} style={{display:'flex',alignItems:'center',gap:10,padding:'10px 14px',background:'rgba(255,255,255,.03)',borderRadius:10,border:'1px solid rgba(255,255,255,.06)'}}>
+                      <span style={{fontSize:'1.2rem'}}>{p.emoji}</span>
+                      <span style={{flex:1,fontWeight:800,fontSize:'.88rem'}}>{p.name}</span>
+                      <div style={{display:'flex',gap:10,fontSize:'.78rem',fontWeight:700}}>
+                        <span style={{color:'var(--gold)'}}>↓ {pStats.recibidos} recibidos</span>
+                        <span style={{color:'var(--pink)'}}>↑ {pStats.dados} puestos</span>
+                      </div>
+                    </div>
+                  );
+                })}
+                {/* Reto más picante */}
+                {stats.retosNoche?.length>0&&(()=>{
+                  const peak=stats.retosNoche.reduce((a,b)=>b.temp>a.temp?b:a,stats.retosNoche[0]);
+                  return(
+                    <div style={{padding:'10px 14px',background:'rgba(255,0,110,.08)',borderRadius:10,border:'1px solid rgba(255,0,110,.25)'}}>
+                      <div style={{fontWeight:800,fontSize:'.78rem',color:'var(--pink)',marginBottom:4}}>🔥 El reto más picante de la noche</div>
+                      <p style={{fontSize:'.8rem',lineHeight:1.4,color:'var(--white)',fontWeight:600}}>{peak.texto}</p>
+                    </div>
+                  );
+                })()}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      <div style={{display:'flex',gap:10,width:'100%',maxWidth:420}}>
+        {onNewGame&&<button className="btn btn-green btn-full" onClick={onNewGame}>🍾 Nueva ronda</button>}
+        <button className="btn btn-ghost btn-full" onClick={onRestart}>🔄 Cambiar jugadores</button>
+      </div>
+    </div>
+  );
+
+  if(fase==='choose') return(
+    <div className="screen" style={{justifyContent:'center',paddingTop:40}}>
+      <div style={{width:'100%',maxWidth:440,textAlign:'center'}}>
+        <div style={{fontSize:'3rem',marginBottom:12,animation:'bounce .7s ease'}}>⚔️</div>
+        <h2 className="h2 grad-text" style={{marginBottom:8}}>Reto Final</h2>
+        <p className="subtitle" style={{marginBottom:24}}>
+          <strong style={{color:'var(--gold)'}}>{challenger?.emoji} {challenger?.name}</strong> elige para <strong style={{color:'var(--pink)'}}>{receiver?.emoji} {receiver?.name}</strong>
+        </p>
+        <div style={{display:'flex',gap:14}}>
+          <button className="btn btn-full" onClick={()=>handleChoose('verdad')}
+            style={{flex:1,padding:'28px 16px',background:'linear-gradient(135deg,#00f5d4,#4cc9f0)',color:'#060613',borderRadius:20,flexDirection:'column',gap:8,fontFamily:'Bungee',fontSize:'1rem'}}>
+            <span style={{fontSize:'2.5rem',display:'block'}}>💭</span>VERDAD
+          </button>
+          <button className="btn btn-full" onClick={()=>handleChoose('reto')}
+            style={{flex:1,padding:'28px 16px',background:'var(--grad-main)',color:'#fff',borderRadius:20,flexDirection:'column',gap:8,fontFamily:'Bungee',fontSize:'1rem'}}>
+            <span style={{fontSize:'2.5rem',display:'block'}}>⚡</span>RETO
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+
+  if(fase==='showing') return(
+    <div className="screen" style={{paddingTop:36}}>
+      <div style={{width:'100%',maxWidth:440}}>
+        <div style={{display:'flex',alignItems:'center',justifyContent:'center',gap:16,marginBottom:20}}>
+          <div style={{textAlign:'center'}}>
+            <div style={{fontSize:'2rem'}}>{challenger?.emoji}</div>
+            <div style={{fontSize:'.78rem',color:'var(--gold)',fontWeight:800}}>{challenger?.name}</div>
+            <span className="badge badge-gold" style={{fontSize:'.6rem',marginTop:4}}>Pone</span>
+          </div>
+          <span style={{fontSize:'1.5rem',color:'var(--gray)',fontFamily:'Bungee'}}>→</span>
+          <div style={{textAlign:'center'}}>
+            <div style={{fontSize:'2rem'}}>{receiver?.emoji}</div>
+            <div style={{fontSize:'.78rem',color:'var(--pink)',fontWeight:800}}>{receiver?.name}</div>
+            <span className="badge badge-pink" style={{fontSize:'.6rem',marginTop:4}}>Recibe</span>
+          </div>
+        </div>
+
+        {chosenType==='verdad'&&(
+          <div style={{background:'linear-gradient(135deg,rgba(0,245,212,.08),rgba(76,201,240,.05))',border:'1.5px solid rgba(0,245,212,.25)',borderRadius:20,padding:'22px',marginBottom:16}}>
+            <div style={{fontSize:'.78rem',fontWeight:800,color:'var(--cyan)',textTransform:'uppercase',letterSpacing:'.08em',marginBottom:12}}>💭 VERDAD FINAL</div>
+            <p style={{fontSize:'1.05rem',lineHeight:1.6,fontWeight:700}}>{question}</p>
+          </div>
+        )}
+
+        {chosenType==='reto'&&sugg&&(()=>{
+          const ti=TIPO_INFO[sugg.tipo];
+          return(
+            <div style={{background:`${ti.color}12`,border:`1.5px solid ${ti.glow}`,borderRadius:20,padding:'22px',marginBottom:16,boxShadow:`0 0 28px ${ti.glow}`}}>
+              <div style={{fontSize:'.78rem',fontWeight:800,color:ti.color,textTransform:'uppercase',letterSpacing:'.08em',marginBottom:12}}>{ti.emoji} RETO FINAL · {ti.label}</div>
+              <p style={{fontSize:'1.05rem',lineHeight:1.6,fontWeight:700}}>{sugg.texto}</p>
+              <p style={{fontSize:'.78rem',color:'var(--gray)',marginTop:10,fontWeight:600}}>
+                💡 <strong style={{color:ti.color}}>{challenger?.name}</strong> decide los detalles
+              </p>
+            </div>
+          );
+        })()}
+
+        <button className="btn btn-primary btn-full btn-lg" onClick={()=>setFase('result_final')}>
+          ✅ ¡Ya lo hicieron! →
+        </button>
+      </div>
+    </div>
+  );
+
+  if(fase==='result_final') return(
+    <div className="screen" style={{justifyContent:'center',paddingTop:40}}>
+      <div style={{width:'100%',maxWidth:440,textAlign:'center'}}>
+        <h2 className="h2" style={{marginBottom:8}}>¿Lo cumplió?</h2>
+        <p className="subtitle" style={{marginBottom:8}}><strong style={{color:'var(--pink)'}}>{receiver?.emoji} {receiver?.name}</strong></p>
+        <p className="subtitle" style={{marginBottom:28}}>Voten todos de forma honesta 👀</p>
+        <div style={{display:'flex',gap:14}}>
+          <button className="btn btn-full" onClick={handleResult}
+            style={{flex:1,padding:'28px 16px',background:'linear-gradient(135deg,#00e676,#00bfa5)',color:'#060613',borderRadius:20,flexDirection:'column',gap:8,fontFamily:'Bungee',fontSize:'1rem'}}>
+            <span style={{fontSize:'2.5rem',display:'block'}}>✅</span>SÍ
+          </button>
+          <button className="btn btn-full" onClick={handleResult}
+            style={{flex:1,padding:'28px 16px',background:'linear-gradient(135deg,#ff4444,#ff006e)',color:'#fff',borderRadius:20,flexDirection:'column',gap:8,fontFamily:'Bungee',fontSize:'1rem'}}>
+            <span style={{fontSize:'2.5rem',display:'block'}}>❌</span>NO
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+
+  if(fase==='winner') return(
+    <div className="screen" style={{justifyContent:'center',paddingTop:40}}>
+      <Confetti active={confetti}/>
+      <div style={{textAlign:'center',width:'100%',maxWidth:400}}>
+        <div style={{fontSize:'5rem',marginBottom:8,animation:'bounce 1s ease infinite',filter:'drop-shadow(0 0 20px rgba(255,214,10,.8))'}}>👑</div>
+        <h1 className="h1 grad-text-gold" style={{marginBottom:8}}>¡{top3[0]?.name} GANA!</h1>
+        <div style={{fontSize:'3rem',marginBottom:16}}>{top3[0]?.emoji}</div>
+        <p style={{color:'var(--gold)',fontWeight:800,fontSize:'1.1rem',marginBottom:28}}>
+          {top3[0]?.points} puntos — ¡Campeón/a de la botella!
+        </p>
+        <button className="btn btn-green btn-full btn-lg" onClick={onRestart}>🍾 Nuevo juego</button>
+      </div>
+    </div>
+  );
+
+  return null;
+}
+
+// ══════════════════════════════════════════════════════════
+// ── PANTALLA DE JUEGO ──────────────────────────────────────
+// ══════════════════════════════════════════════════════════
+function GameScreen({players:init,initialTemp=0,onRestart,onNewGame,onFullRestart}){
+  const [players,setPlayers]=useState(init);
+  const [phase,setPhase]=useState('spin');
+  const [round,setRound]=useState(1);
+  const [spinning,setSpinning]=useState(false);
+  const [order,setOrder]=useState(()=>shuffle(init.map((_,i)=>i)));
+  const [giverI,setGiverI]=useState(null);
+  const [recvI,setRecvI]=useState(null);
+  const [suggs,setSuggs]=useState([]);   // array de sugerencias (1, 2 o 3)
+  const [litI,setLitI]=useState(null);
+  const [confetti,setConfetti]=useState(false);
+  const [showSB,setShowSB]=useState(false);
+  const [showPodium,setShowPodium]=useState(false);
+  const [angle,setAngle]=useState(0);
+  const angleRef=useRef(0);
+  const animRef=useRef(null);
+  const tickRef=useRef(0);
+
+  // ── TEMPERATURA COMO ESTADO ───────────────────────────────
+  const [temp,setTemp]=useState(initialTemp);
+  const sinFiltros=temp>=100;
+
+  // ── NUEVOS ESTADOS ────────────────────────────────────────
+  const [countdown,setCountdown]=useState(null);
+  const [espejo,setEspejo]=useState(false);
+  const [apuesta,setApuesta]=useState(false);
+  const [timerSecs,setTimerSecs]=useState(null);
+  const [timerActive,setTimerActive]=useState(false);
+  const timerRef=useRef(null);
+  const [isGrupal,setIsGrupal]=useState(false); // reto grupal activo
+  const [isTrio,setIsTrio]=useState(false);
+  const [recv2I,setRecv2I]=useState(null);
+
+  // ── ESTADÍSTICAS ──────────────────────────────────────────
+  const [stats,setStats]=useState(()=>{
+    const base={};
+    init.forEach(p=>{base[p.id]={recibidos:0,dados:0};});
+    return {porJugador:base,grupales:0,maxTemp:initialTemp,retosNoche:[]};
+  });
+
+  // Iniciar pool de sugerencias al montar
+  useEffect(()=>{ if(window.iniciarPool) window.iniciarPool(); },[]);
+  useEffect(()=>{
+    if(!timerActive||timerSecs===null)return;
+    if(timerSecs<=0){setTimerActive(false);sound('timer_end');return;}
+    if(timerSecs===10)sound('timer_warn');
+    timerRef.current=setTimeout(()=>setTimerSecs(s=>s-1),1000);
+    return()=>clearTimeout(timerRef.current);
+  },[timerActive,timerSecs]);
+
+  const startTimer=()=>{setTimerSecs(60);setTimerActive(true);};
+  const stopTimer=()=>{clearTimeout(timerRef.current);setTimerActive(false);setTimerSecs(null);};
+
+  const n=order.length;
+  const pAngle=i=>(i/n)*2*Math.PI - Math.PI/2;
+
+  const spin=useCallback(()=>{
+    if(spinning)return;
+
+    // ── Decidir si es ronda normal o trío ─────────────────
+    const trioRound = n >= 3 && Math.random() < 0.25;
+
+    // Elegir receptor principal (tapón)
+    const rI=Math.floor(Math.random()*n);
+    // Elegir dador (fondo) — diferente al receptor
+    let gI;do{gI=Math.floor(Math.random()*n);}while(n>1&&gI===rI);
+
+    // En trío, el segundo receptor es el vecino del receptor principal
+    // (el que queda al otro lado del "entre dos")
+    const r2I = trioRound ? (rI+1)%n : null;
+
+    setSpinning(true);setPhase('spin');
+    setGiverI(null);setRecvI(null);setRecv2I(null);
+    setIsTrio(false);setLitI(null);setConfetti(false);
+
+    // ── FIX DEL ÁNGULO ────────────────────────────────────
+    // El tapón de la botella apunta arriba cuando angle=0.
+    // El jugador rI está en la posición angular pAngle(rI).
+    // Para que el tapón apunte a rI necesitamos rotar pAngle(rI) + π/2.
+    // En ronda trío, la botella para a medio camino entre rI y r2I.
+    let targetAngle;
+    if(trioRound){
+      const a1 = pAngle(rI);
+      const a2 = pAngle((rI+1)%n);
+      targetAngle = (a1 + a2) / 2 + Math.PI/2;
+    } else {
+      targetAngle = pAngle(rI) + Math.PI/2;
+    }
+
+    const cur=((angleRef.current%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
+    const norm=((targetAngle%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
+    let diff=(norm-cur+2*Math.PI)%(2*Math.PI);
+    if(diff<0.05)diff+=2*Math.PI;
+    const extra=(5+Math.floor(Math.random()*4))*2*Math.PI;
+    const total=extra+diff;
+
+    const start=angleRef.current;
+    const dur=4500+Math.random()*2000;
+    const t0=performance.now();
+    tickRef.current=start;
+    const slice=(2*Math.PI)/n;
+
+    const animate=now=>{
+      const elapsed=now-t0;
+      const t=Math.min(elapsed/dur,1);
+      const eased=1-Math.pow(1-t,4);
+      const cur2=start+total*eased;
+
+      // Iluminar jugador más cercano al tapón mientras gira
+      const normCur=((cur2%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
+      // El tapón apunta en dirección normCur - π/2 en espacio de jugadores
+      const capDir=((normCur - Math.PI/2)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);
+      let closest=0,minD=Infinity;
+      for(let i=0;i<n;i++){
+        const pa=((pAngle(i)%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
+        const d=Math.min(Math.abs(capDir-pa),2*Math.PI-Math.abs(capDir-pa));
+        if(d<minD){minD=d;closest=i;}
+      }
+      const passed=Math.abs(cur2-tickRef.current);
+      if(passed>=slice){
+        sound('tick');tickRef.current=cur2;
+        setLitI(closest);
+      }
+
+      angleRef.current=cur2;setAngle(cur2);
+
+      if(t<1){
+        animRef.current=requestAnimationFrame(animate);
+      } else {
+        angleRef.current=start+total;setAngle(start+total);
+        setSpinning(false);setLitI(null);
+        setGiverI(gI);setRecvI(rI);
+        setIsTrio(trioRound);
+        if(trioRound) setRecv2I(r2I);
+        sound('spin_end');
+        // ── ANIMACIÓN SUSPENSO 2,1 (reducido de 3) ────────
+        setCountdown(2); sound('countdown');
+        setTimeout(()=>{ setCountdown(1); sound('countdown'); },900);
+        setTimeout(()=>{
+          setCountdown('¡YA!'); sound('countdown_go');
+          setTimeout(()=>{
+            setCountdown(null);
+            setConfetti(true);setTimeout(()=>setConfetti(false),3500);
+            sound('reveal');
+
+            // ── RETO GRUPAL (18% de probabilidad) ────────
+            const grupal = n>=3 && Math.random()<0.18;
+            setIsGrupal(grupal);
+            if(grupal){
+              setTemp(t=>t+50);
+              setStats(s=>({...s,grupales:s.grupales+1,maxTemp:Math.max(s.maxTemp,temp+50)}));
+              setSuggs([window.elegirSugerencia('picante')].filter(Boolean));
+            } else {
+              const count=getSuggestionsCount(temp);
+              const nuevasSuggs=Array.from({length:count},()=>pickSugerencia(round,sinFiltros)).filter(Boolean);
+              setSuggs(nuevasSuggs);
+              // track maxTemp and retos
+              setStats(s=>({...s,maxTemp:Math.max(s.maxTemp,temp),retosNoche:[...s.retosNoche,...nuevasSuggs.map(sg=>({texto:sg.texto,tipo:sg.tipo,temp}))]}));
+            }
+
+            setEspejo(!grupal&&Math.random()<0.15);
+            setApuesta(false);
+            setPhase('suggestion');
+          },600);
+        },1800);
+      }
+    };
+    animRef.current=requestAnimationFrame(animate);
+  },[spinning,n,round]);
+
+  useEffect(()=>()=>{if(animRef.current)cancelAnimationFrame(animRef.current);},[]);
+
+  const nextRound=(pts,apostoYCumplio=false)=>{
+    // Incrementar temperatura según sugerencias mostradas (solo si no es grupal, que ya sumó)
+    if(!isGrupal && suggs.length>0){
+      const inc=suggs.reduce((acc,s)=>acc+getTempIncrement(s?.tipo||'picante'),0);
+      setTemp(t=>Math.max(0,t+inc));
+    }
+    // Actualizar stats de jugadores
+    setStats(s=>{
+      const pj={...s.porJugador};
+      const rId=order[recvI];const gId=order[giverI];
+      if(rId!==undefined){pj[rId]={...pj[rId],recibidos:(pj[rId]?.recibidos||0)+suggs.length};}
+      if(gId!==undefined){pj[gId]={...pj[gId],dados:(pj[gId]?.dados||0)+suggs.length};}
+      return {...s,porJugador:pj};
+    });
+    if(pts){
+      const np=[...players];
+      if(pts==='recv'){
+        const bonus=apostoYCumplio?2:1;
+        const idx1=order[recvI];
+        if(idx1!==undefined)np[idx1]={...np[idx1],points:np[idx1].points+bonus};
+        if(isTrio&&recv2I!==null){
+          const idx2=order[recv2I];
+          if(idx2!==undefined)np[idx2]={...np[idx2],points:np[idx2].points+bonus};
+        }
+      } else if(pts==='giver'){
+        const idx=order[giverI];
+        if(idx!==undefined)np[idx]={...np[idx],points:np[idx].points+1};
+      } else if(pts==='apuesta_fail'){
+        // pierde 1 punto si apostó y no cumplió
+        const idx1=order[recvI];
+        if(idx1!==undefined)np[idx1]={...np[idx1],points:Math.max(0,np[idx1].points-1)};
+      }
+      setPlayers(np);
+    }
+    stopTimer();
+    setRound(r=>r+1);
+    setOrder(shuffle(init.map((_,i)=>i)));
+    setGiverI(null);setRecvI(null);setRecv2I(null);
+    setSuggs([]);setLitI(null);setIsTrio(false);setIsGrupal(false);
+    setEspejo(false);setApuesta(false);setCountdown(null);
+    setPhase('spin');sound('click');
+  };
+
+  const giver    = giverI!==null ? players[order[giverI]] : null;
+  const receiver = recvI !==null ? players[order[recvI]]  : null;
+  const receiver2= (isTrio&&recv2I!==null) ? players[order[recv2I]] : null;
+  const sugg = suggs[0] || null; // primera sugerencia (para compatibilidad)
+  const ti=sugg?TIPO_INFO[sugg.tipo]:null;
+  const csz=Math.min(window.innerWidth-100,220);
+  const cr=csz/2+68;
+
+  if(showPodium)return <PodiumScreen players={players} stats={stats} gameTemp={temp}
+    onRestart={()=>onFullRestart(temp)} onNewGame={()=>onNewGame(temp)}/>;
+
+  return(
+    <div className="screen" style={{paddingTop:14}}>
+      <Confetti active={confetti}/>
+
+      {showSB&&(
+        <div className="modal-overlay" onClick={()=>setShowSB(false)}>
+          <div className="modal-content" onClick={e=>e.stopPropagation()}>
+            <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:20}}>
+              <h2 className="h2" style={{fontSize:'1.3rem'}}>🏆 Marcador</h2>
+              <button className="btn btn-ghost btn-sm" onClick={()=>setShowSB(false)}>✕</button>
+            </div>
+            {[...players].sort((a,b)=>b.points-a.points).map((p,i)=>(
+              <div key={p.id} style={{display:'flex',alignItems:'center',gap:12,padding:'10px 14px',background:i===0?'rgba(0,230,118,.08)':'rgba(255,255,255,.03)',border:`1px solid ${i===0?'rgba(0,230,118,.3)':'rgba(255,255,255,.06)'}`,borderRadius:12,marginBottom:8}}>
+                <span style={{minWidth:28}}>{i===0?'🥇':i===1?'🥈':i===2?'🥉':`${i+1}.`}</span>
+                <span style={{fontSize:'1.3rem'}}>{p.emoji}</span>
+                <span style={{flex:1,fontWeight:800}}>{p.name}</span>
+                <span style={{fontFamily:'Bungee',color:'var(--gold)'}}>{p.points} pts</span>
+              </div>
+            ))}
+            <div style={{display:'flex',gap:10,marginTop:20}}>
+              <button className="btn btn-secondary btn-full" onClick={()=>setShowSB(false)}>Continuar</button>
+              <button className="btn btn-green btn-full" onClick={()=>{setShowSB(false);setShowPodium(true);}}>Terminar 🏁</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <button onClick={()=>setShowSB(true)} style={{position:'fixed',bottom:24,right:16,width:52,height:52,borderRadius:'50%',background:'var(--grad-green)',border:'none',color:'#060613',fontSize:'1.3rem',cursor:'pointer',boxShadow:'var(--glow-green)',zIndex:100,display:'flex',alignItems:'center',justifyContent:'center'}}>
+        📊
+      </button>
+
+      <div style={{textAlign:'center',padding:'10px 0 4px'}}>
+        <h2 className="h2 grad-text-green">🍾 LA BOTELLA</h2>
+        <div style={{display:'flex',gap:8,justifyContent:'center',marginTop:6,flexWrap:'wrap'}}>
+          <span className="badge badge-green">Ronda {round}</span>
+          <span className="badge" style={{color:sinFiltros?'var(--pink)':round<=5?'var(--cyan)':round<=10?'var(--gold)':'var(--pink)'}}>
+            {sinFiltros?'💥 SIN FILTROS':round<=5?'😄 Suave':round<=10?'😈 Loco':'🔥 Picante'}
+          </span>
+        </div>
+
+        {/* ── TEMPERATURA ────────────────────────── */}
+        <div style={{marginTop:8,padding:'0 16px'}}>
+          <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:4}}>
+            <span style={{fontSize:'.65rem',color:'var(--gray)',fontWeight:700}}>
+              {temp<40?'🧊 Frío':temp<60?'😊 Tibio':temp<80?'😈 Caliente':temp<100?'🔥 Muy caliente':temp<150?'💥 Sin filtros':temp<200?'⚠️ Doble reto posible':temp<250?'🔥🔥 Doble reto siempre':temp<300?'☠️ Triple posible':'☠️☠️ Triple reto'}
+            </span>
+            <span style={{fontSize:'.65rem',color:'var(--gray)',fontWeight:700}}>{temp}%</span>
+          </div>
+          <div style={{height:6,borderRadius:100,background:'rgba(255,255,255,0.08)',overflow:'hidden'}}>
+            <div style={{
+              height:'100%',borderRadius:100,
+              width:`${Math.min(temp,100)}%`,
+              background:temp<40?'var(--cyan)':temp<60?'var(--gold)':temp<80?'#ff6b35':'var(--pink)',
+              transition:'width .8s ease, background .8s ease',
+              boxShadow:temp>=80?'0 0 8px var(--pink)':'none',
+            }}/>
+          </div>
+          {/* Indicador overflow cuando >100 */}
+          {temp>100&&(
+            <div style={{marginTop:4,display:'flex',alignItems:'center',gap:6}}>
+              <div style={{flex:1,height:4,borderRadius:100,background:'rgba(255,0,110,.12)',overflow:'hidden'}}>
+                <div style={{height:'100%',borderRadius:100,background:'var(--pink)',width:`${Math.min((temp-100)/100*100,100)}%`,boxShadow:'0 0 6px var(--pink)',transition:'width .8s ease'}}/>
+              </div>
+              {getSuggestionsCount(temp)>1&&(
+                <span style={{fontSize:'.62rem',fontWeight:800,color:'var(--pink)',whiteSpace:'nowrap',animation:'pulse 1s infinite'}}>
+                  x{getSuggestionsCount(temp)} retos
+                </span>
+              )}
+            </div>
+          )}
+          {sinFiltros&&temp<=150&&(
+            <p style={{fontSize:'.65rem',color:'var(--pink)',fontWeight:800,marginTop:4,animation:'pulse 1s infinite'}}>
+              ¡Solo sugerencias picantes desde ahora!
+            </p>
+          )}
+        </div>
+
+        {/* ── BOTONES CONTROL DE TEMPERATURA ─────── */}
+        <div style={{display:'flex',gap:6,marginTop:8,justifyContent:'center',padding:'0 16px'}}>
+          <button onClick={()=>setTemp(t=>Math.max(0,t-50))}
+            style={{flex:1,background:'rgba(0,245,212,.08)',border:'1px solid rgba(0,245,212,.25)',borderRadius:100,color:'var(--cyan)',fontSize:'.72rem',fontWeight:800,padding:'5px 0',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',gap:4}}>
+            🧊 −50%
+          </button>
+          <button onClick={()=>setTemp(t=>t+50)}
+            style={{flex:1,background:'rgba(255,0,110,.08)',border:'1px solid rgba(255,0,110,.25)',borderRadius:100,color:'var(--pink)',fontSize:'.72rem',fontWeight:800,padding:'5px 0',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',gap:4}}>
+            🔥 +50%
+          </button>
+        </div>
+      </div>
+
+      {/* ── COUNTDOWN OVERLAY ──────────────────── */}
+      {countdown!==null&&(
+        <div style={{position:'fixed',inset:0,background:'rgba(6,6,19,.85)',zIndex:200,display:'flex',alignItems:'center',justifyContent:'center',flexDirection:'column',gap:8}}>
+          <div style={{
+            fontSize:countdown==='¡YA!'?'3.5rem':'6rem',
+            fontFamily:'Bungee',
+            color:countdown===3?'var(--cyan)':countdown===2?'var(--gold)':countdown===1?'var(--pink)':'var(--green)',
+            filter:`drop-shadow(0 0 30px ${countdown===3?'var(--cyan)':countdown===2?'var(--gold)':countdown===1?'var(--pink)':'var(--green)'})`,
+            animation:'spinIn .3s cubic-bezier(.34,1.56,.64,1)',
+            textAlign:'center',
+          }}>
+            {countdown}
+          </div>
+          {countdown==='¡YA!'&&<p style={{color:'var(--gray)',fontWeight:700,fontSize:'.9rem'}}>¡Revelando!</p>}
+        </div>
+      )}
+
+      {phase==='suggestion'&&(
+        <div style={{display:'flex',gap:16,marginBottom:4,fontSize:'.72rem',fontWeight:700}}>
+          {isTrio
+            ? <span style={{color:'var(--gold)'}}>▲ Ambos cumplen el reto</span>
+            : <span style={{color:'var(--gold)'}}>▲ Recibe el reto</span>
+          }
+          <span style={{color:'var(--pink)'}}>▼ Pone el reto</span>
+        </div>
+      )}
+
+      <div style={{position:'relative',width:csz+136,height:csz+136,display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>
+        {order.map((realIdx,i)=>{
+          const a=pAngle(i);
+          const px=Math.round(Math.cos(a)*cr);
+          const py=Math.round(Math.sin(a)*cr);
+          const p=players[realIdx];
+          const isRecv =phase==='suggestion'&&i===recvI;
+          const isRecv2=phase==='suggestion'&&isTrio&&i===recv2I;
+          const isGiver=phase==='suggestion'&&i===giverI;
+          const isLit  =spinning&&i===litI;
+          const active =isRecv||isRecv2||isGiver||isLit;
+
+          return(
+            <div key={p.id} style={{
+              position:'absolute',left:'50%',top:'50%',
+              transform:`translate(calc(-50% + ${px}px),calc(-50% + ${py}px))`,
+              display:'flex',flexDirection:'column',alignItems:'center',gap:3,
+              transition:'all .25s ease',zIndex:active?10:1,
+            }}>
+              <div style={{
+                width:isRecv||isRecv2||isGiver?50:isLit?44:38,
+                height:isRecv||isRecv2||isGiver?50:isLit?44:38,
+                borderRadius:'50%',
+                background:isRecv||isRecv2?'rgba(255,214,10,.2)':isGiver?'rgba(255,0,110,.2)':isLit?'rgba(0,245,212,.15)':'rgba(255,255,255,.05)',
+                border:isRecv||isRecv2?'2.5px solid #ffd60a':isGiver?'2.5px solid #ff006e':isLit?'2px solid rgba(0,245,212,.8)':'1.5px solid rgba(255,255,255,.08)',
+                display:'flex',alignItems:'center',justifyContent:'center',
+                fontSize:isRecv||isRecv2||isGiver?'1.5rem':isLit?'1.3rem':'1.15rem',
+                boxShadow:isRecv||isRecv2?'0 0 22px rgba(255,214,10,.7)':isGiver?'0 0 22px rgba(255,0,110,.7)':isLit?'0 0 14px rgba(0,245,212,.6)':'none',
+                transition:'all .2s ease',
+              }}>
+                {p.emoji}
+              </div>
+              <span style={{
+                fontSize:'.6rem',fontWeight:800,
+                color:isRecv||isRecv2?'var(--gold)':isGiver?'var(--pink)':isLit?'var(--cyan)':'var(--gray)',
+                maxWidth:56,whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis',
+                textShadow:active?'0 0 8px currentColor':'none',
+                transition:'color .2s',
+              }}>
+                {p.name.length>7?p.name.slice(0,7)+'…':p.name}
+              </span>
+              {(isRecv||isRecv2)&&<span style={{fontSize:'.56rem',color:'var(--gold)',fontWeight:900}}>CUMPLE</span>}
+              {isGiver&&<span style={{fontSize:'.56rem',color:'var(--pink)',fontWeight:900}}>PONE</span>}
+            </div>
+          );
+        })}
+
+        <div style={{position:'relative',zIndex:5}}>
+          <BottleCanvas angle={angle} isSpinning={spinning} size={csz}/>
+        </div>
+      </div>
+
+      <div style={{width:'100%',maxWidth:400,marginTop:6}}>
+        {phase==='spin'&&(
+          <button className={`btn btn-green btn-full btn-lg${spinning?' pulse':''}`}
+            onClick={spin} disabled={spinning} style={{fontSize:'1.1rem'}}>
+            {spinning?'⏳ Girando...':'🍾 ¡Girar la botella!'}
+          </button>
+        )}
+
+        {phase==='suggestion'&&sugg&&giver&&receiver&&(
+          <div style={{animation:'spinIn .5s cubic-bezier(.34,1.56,.64,1)'}}>
+
+            {/* Badge reto grupal */}
+            {isGrupal&&(
+              <div style={{textAlign:'center',marginBottom:8,animation:'spinIn .4s cubic-bezier(.34,1.56,.64,1)'}}>
+                <span style={{background:'rgba(255,214,10,.2)',border:'1.5px solid rgba(255,214,10,.5)',color:'var(--gold)',borderRadius:100,padding:'4px 16px',fontSize:'.78rem',fontWeight:800}}>
+                  🎭 ¡RETO GRUPAL! — Todo el grupo cumple · +50% temp 🌡️
+                </span>
+              </div>
+            )}
+
+            {/* Badge trío */}
+            {isTrio&&(
+              <div style={{textAlign:'center',marginBottom:8}}>
+                <span style={{background:'rgba(255,214,10,.15)',border:'1.5px solid rgba(255,214,10,.4)',color:'var(--gold)',borderRadius:100,padding:'4px 16px',fontSize:'.78rem',fontWeight:800}}>
+                  🍾 ¡Ronda Trío! — La botella quedó entre dos
+                </span>
+              </div>
+            )}
+
+            {/* Carta Espejo */}
+            {espejo&&(
+              <div style={{textAlign:'center',marginBottom:8,animation:'spinIn .4s cubic-bezier(.34,1.56,.64,1)'}}>
+                <span style={{background:'rgba(123,47,255,.2)',border:'1.5px solid rgba(123,47,255,.5)',color:'#b17fff',borderRadius:100,padding:'4px 16px',fontSize:'.78rem',fontWeight:800}}>
+                  🪞 CARTA ESPEJO — ¡{giver.name} también cumple!
+                </span>
+              </div>
+            )}
+
+            {/* Modo sin filtros badge */}
+            {sinFiltros&&(
+              <div style={{textAlign:'center',marginBottom:8}}>
+                <span style={{background:'rgba(255,0,110,.2)',border:'1.5px solid rgba(255,0,110,.5)',color:'var(--pink)',borderRadius:100,padding:'4px 16px',fontSize:'.78rem',fontWeight:800,animation:'pulse 1s infinite'}}>
+                  💥 MODO SIN FILTROS ACTIVO
+                </span>
+              </div>
+            )}
+
+            {/* Jugadores */}
+            <div className="card" style={{marginBottom:10,padding:'12px 16px'}}>
+              <div style={{display:'flex',alignItems:'center',justifyContent:'center',gap:4}}>
+                <div style={{textAlign:'center',flex:1}}>
+                  <div style={{fontSize:'1.8rem',filter:'drop-shadow(0 0 8px rgba(255,0,110,.6))'}}>{giver.emoji}</div>
+                  <div style={{fontFamily:'Bungee',fontSize:'.75rem',color:'var(--pink)',marginTop:3}}>{giver.name}</div>
+                  <span className="badge badge-pink" style={{fontSize:'.56rem',marginTop:3}}>
+                    {espejo?'Pone y cumple':'Pone el reto'}
+                  </span>
+                </div>
+                <div style={{padding:'0 6px',fontSize:'1.1rem',color:'var(--gray)',fontFamily:'Bungee'}}>→</div>
+                <div style={{textAlign:'center',flex:isTrio?1.5:1}}>
+                  {isTrio?(
+                    <div style={{display:'flex',gap:6,justifyContent:'center'}}>
+                      {[receiver,receiver2].map((r,i)=>r&&(
+                        <div key={i} style={{textAlign:'center'}}>
+                          <div style={{fontSize:'1.5rem',filter:'drop-shadow(0 0 8px rgba(255,214,10,.6))'}}>{r.emoji}</div>
+                          <div style={{fontFamily:'Bungee',fontSize:'.68rem',color:'var(--gold)',marginTop:3}}>{r.name}</div>
+                          <span className="badge badge-gold" style={{fontSize:'.53rem',marginTop:3}}>Cumple</span>
+                        </div>
+                      ))}
+                    </div>
+                  ):(
+                    <>
+                      <div style={{fontSize:'1.8rem',filter:'drop-shadow(0 0 8px rgba(255,214,10,.6))'}}>{receiver.emoji}</div>
+                      <div style={{fontFamily:'Bungee',fontSize:'.75rem',color:'var(--gold)',marginTop:3}}>{receiver.name}</div>
+                      <span className="badge badge-gold" style={{fontSize:'.56rem',marginTop:3}}>Recibe</span>
+                    </>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Sugerencias (1, 2 o 3 cartas) */}
+            {suggs.map((s,idx)=>{
+              const tInfo=TIPO_INFO[s.tipo]||TIPO_INFO['picante'];
+              return(
+                <div key={idx} style={{background:`${tInfo.color}12`,border:`1.5px solid ${tInfo.glow}`,borderRadius:20,padding:'16px 18px',marginBottom:8,boxShadow:`0 0 24px ${tInfo.glow}`}}>
+                  <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:8}}>
+                    <span style={{fontSize:'.74rem',fontWeight:800,textTransform:'uppercase',letterSpacing:'.08em',color:tInfo.color}}>
+                      {suggs.length>1?`#${idx+1} · `:''}{tInfo.emoji} {tInfo.label}
+                    </span>
+                    {/* Timer solo en primer reto */}
+                    {idx===0&&(timerSecs===null?(
+                      <button onClick={startTimer} style={{background:'rgba(255,214,10,.15)',border:'1px solid rgba(255,214,10,.3)',borderRadius:100,color:'var(--gold)',fontSize:'.68rem',fontWeight:800,padding:'3px 10px',cursor:'pointer'}}>
+                        ⏱ Timer 60s
+                      </button>
+                    ):(
+                      <div style={{display:'flex',alignItems:'center',gap:6}}>
+                        <span style={{fontFamily:'Bungee',fontSize:'1rem',color:timerSecs>20?'var(--cyan)':timerSecs>10?'var(--gold)':'var(--pink)',animation:timerSecs<=10?'pulse .5s infinite':undefined}}>{timerSecs}s</span>
+                        <button onClick={timerActive?stopTimer:startTimer} style={{background:'rgba(255,255,255,.08)',border:'1px solid var(--border)',borderRadius:100,color:'var(--gray)',fontSize:'.65rem',fontWeight:800,padding:'3px 8px',cursor:'pointer'}}>{timerActive?'⏹':'▶'}</button>
+                      </div>
+                    ))}
+                  </div>
+                  <p style={{fontSize:'clamp(.93rem,3.6vw,1.05rem)',lineHeight:1.6,fontWeight:700}}>{s.texto}</p>
+                  {idx===0&&(
+                    <p style={{fontSize:'.72rem',color:'var(--gray)',marginTop:8,fontWeight:600}}>
+                      💡 <strong style={{color:tInfo.color}}>{isGrupal?'¡TODOS cumplen!':giver.name+' decide los detalles'}</strong>
+                      {espejo&&!isGrupal&&<> — <strong style={{color:'#b17fff'}}>¡{giver.name} también!</strong></>}
+                      {isTrio&&!isGrupal&&<> · <strong style={{color:'var(--gold)'}}>{receiver.name}</strong> y <strong style={{color:'var(--gold)'}}>{receiver2?.name}</strong> cumplen juntos</>}
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+
+            {/* Apuesta — solo si no es grupal ni trío */}
+            {!apuesta&&!isTrio&&!isGrupal&&(
+              <button onClick={()=>{setApuesta(true);sound('apuesta');}}
+                style={{width:'100%',background:'rgba(255,214,10,.1)',border:'1.5px solid rgba(255,214,10,.35)',borderRadius:100,color:'var(--gold)',fontSize:'.82rem',fontWeight:800,padding:'8px 0',cursor:'pointer',marginBottom:8,display:'block'}}>
+                🎰 Apostar — Si {receiver.name} cumple gana +2, si no pierde 1 punto
+              </button>
+            )}
+            {apuesta&&(
+              <div style={{textAlign:'center',marginBottom:8}}>
+                <span style={{background:'rgba(255,214,10,.15)',border:'1.5px solid rgba(255,214,10,.4)',color:'var(--gold)',borderRadius:100,padding:'4px 14px',fontSize:'.78rem',fontWeight:800}}>
+                  🎰 ¡Apuesta activa! +2 si cumple / -1 si no
+                </span>
+              </div>
+            )}
+
+            <button className="btn btn-primary btn-full btn-lg" onClick={()=>{stopTimer();setPhase('result');}}>
+              ✅ ¡Ya lo hicieron! →
+            </button>
+          </div>
+        )}
+
+        {phase==='result'&&giver&&receiver&&(
+          <div style={{animation:'spinIn .4s cubic-bezier(.34,1.56,.64,1)'}}>
+            <h2 className="h2" style={{textAlign:'center',marginBottom:6}}>¿Lo cumplieron?</h2>
+            {apuesta&&<p style={{textAlign:'center',fontSize:'.8rem',color:'var(--gold)',fontWeight:800,marginBottom:6}}>🎰 ¡Hay apuesta en juego!</p>}
+            <p className="subtitle" style={{textAlign:'center',marginBottom:14}}>Voten de forma honesta 👀</p>
+            <div style={{display:'flex',flexDirection:'column',gap:10}}>
+              <button className="btn btn-full" onClick={()=>{sound('success');nextRound('recv',apuesta);}}
+                style={{background:'linear-gradient(135deg,#00e676,#00bfa5)',color:'#060613',borderRadius:16,padding:'16px',flexDirection:'column',gap:5,fontFamily:'Bungee'}}>
+                <span style={{fontSize:'1.6rem'}}>✅</span>
+                Sí lo cumplieron
+                <span style={{fontSize:'.72rem',fontFamily:'Nunito',opacity:.8}}>
+                  {apuesta
+                    ? `+2 puntos para ${isTrio?`${receiver.name} y ${receiver2?.name}`:receiver.name} 🎰`
+                    : `+1 punto para ${isTrio?`${receiver.name} y ${receiver2?.name}`:receiver.name}`}
+                </span>
+              </button>
+              <button className="btn btn-full" onClick={()=>{sound('fail');nextRound(apuesta?'apuesta_fail':'giver');}}
+                style={{background:'rgba(255,255,255,.05)',color:'var(--white)',border:'1.5px solid rgba(255,255,255,.15)',borderRadius:16,padding:'14px',flexDirection:'column',gap:5,fontFamily:'Bungee'}}>
+                <span style={{fontSize:'1.6rem'}}>😅</span>
+                {apuesta?'No lo cumplieron':'Lo intentaron — medio cumplido'}
+                <span style={{fontSize:'.72rem',fontFamily:'Nunito',color:'var(--gray)'}}>
+                  {apuesta?`${receiver.name} pierde 1 punto 🎰`:`+1 punto para ${giver.name}`}
+                </span>
+              </button>
+              {!apuesta&&(
+                <button className="btn btn-full" onClick={()=>{sound('fail');nextRound(null);}}
+                  style={{background:'rgba(255,68,68,.08)',color:'var(--danger)',border:'1px solid rgba(255,68,68,.25)',borderRadius:16,padding:'12px',fontFamily:'Bungee',fontSize:'.9rem'}}>
+                  ❌ No lo cumplieron — sin puntos
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ══════════════════════════════════════════════════════════
+// ── APP ────────────────────════════════════════════════════
+// ══════════════════════════════════════════════════════════
+function App(){
+  const [screen,setScreen]=useState('players');
+  const [players,setPlayers]=useState([]);
+  const [savedTemp,setSavedTemp]=useState(0);
+  const [showTempModal,setShowTempModal]=useState(false);
+  const [pendingRestart,setPendingRestart]=useState(null);
+
+  const go=pl=>{setPlayers(pl);setSavedTemp(0);setScreen('game');sound('magic');};
+  const back=()=>{setPlayers([]);setSavedTemp(0);setScreen('players');sound('click');};
+
+  const handleNewGame=(type,currentTemp)=>{
+    setPendingRestart(type);
+    setSavedTemp(currentTemp);
+    setShowTempModal(true);
+  };
+
+  const confirmRestart=(keepTemp)=>{
+    const temp=keepTemp?savedTemp:0;
+    setSavedTemp(temp);
+    setShowTempModal(false);
+    if(pendingRestart==='full'){setPlayers([]);setScreen('players');sound('click');}
+    else{setScreen('game');sound('magic');}
+  };
+
+  if(screen==='players')return <PlayersScreen onReady={go}/>;
+  if(screen==='game') return(
+    <>
+      {showTempModal&&(
+        <div className="modal-overlay">
+          <div className="modal-content" onClick={e=>e.stopPropagation()}>
+            <div style={{textAlign:'center',marginBottom:20}}>
+              <div style={{fontSize:'2.5rem',marginBottom:8}}>🌡️</div>
+              <h2 className="h2" style={{marginBottom:8}}>¿Qué hacemos con la temperatura?</h2>
+              <p style={{color:'var(--gray)',fontSize:'.88rem',fontWeight:600,lineHeight:1.5}}>
+                Quedó en <strong style={{color:'var(--pink)'}}>{savedTemp}%</strong>. ¿Continúan desde ahí o reinician desde 0?
+              </p>
+            </div>
+            <div style={{display:'flex',flexDirection:'column',gap:10}}>
+              <button className="btn btn-primary btn-full" onClick={()=>confirmRestart(true)}>
+                🔥 Continuar en {savedTemp}% — seguir calentando
+              </button>
+              <button className="btn btn-secondary btn-full" onClick={()=>confirmRestart(false)}>
+                🧊 Reiniciar a 0% — empezar frío
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+      <GameScreen players={players} initialTemp={savedTemp} onRestart={back}
+        onNewGame={(t)=>handleNewGame('same',t)}
+        onFullRestart={(t)=>handleNewGame('full',t)}/>
+    </>
+  );
+  return null;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
